@@ -5,8 +5,8 @@
 | 实验 | 课程或上游来源 | 本仓库保留内容 |
 |---|---|---|
 | Data Lab | [xjtu-ics/datalab-sp25](https://github.com/xjtu-ics/datalab-sp25) | `bits.c` 中的个人解答 |
-| Bomb Lab | XJTU ICS 课程分发的个性化实验实例 | 个人实验回顾；不含实例二进制和答案文件 |
-| Attack Lab | XJTU ICS 课程分发的个性化实验实例 | 个人实验回顾；不含 Cookie、Payload、二进制和提交包 |
+| Bomb Lab | XJTU ICS 课程分发的个性化实验实例 | 个人答案、反汇编和实验总结；不含学号与实例二进制 |
+| Attack Lab | XJTU ICS 课程分发的个性化实验实例 | 五阶段 Payload、反汇编、gadget 辅助文件与评分脚本；不含 Cookie 文件、实例二进制和提交包 |
 | Cache Lab | [xjtu-ics/cachelab-sp25](https://github.com/xjtu-ics/cachelab-sp25) | `cache-impl.c` 中的个人实现 |
 | Linker Lab | [Qcloud1223/ics-ld-public](https://github.com/Qcloud1223/ics-ld-public) | 个人修改过的符号解析、重定位和辅助逻辑 |
 | Malloc Lab | [xjtu-ics/malloclab](https://github.com/xjtu-ics/malloclab) | `mm.c` 及个人实现的算法迭代版本 |
