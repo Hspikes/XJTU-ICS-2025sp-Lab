@@ -6,4 +6,4 @@
 - ELF 重定位表处理；
 - 将多个目标文件的符号和代码位置重新映射到合并对象。
 
-`src/` 只保留个人修改过的核心文件；其余框架、构建脚本和测试用例请参考上游项目 [Qcloud1223/ics-ld-public](https://github.com/Qcloud1223/ics-ld-public)。这些文件是实现摘录，不构成独立可构建的完整项目。
+`src/relocation.cc` 完成重定位计算与写入，`src/resolve.cc` 处理符号冲突和未定义符号，`src/util.cc` 负责 ELF 对象的解析与合并辅助逻辑。
