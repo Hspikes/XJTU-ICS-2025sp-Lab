@@ -1,5 +1,7 @@
 # Data Lab
 
-Data Lab 通过受限的位运算练习理解整数表示、补码、移位和掩码。
+[简体中文](README.zh-CN.md)
 
-`bits.c` 中包含 9 道位运算题的完整实现，涉及异或、字节交换、符号判断、绝对值比较、最高位掩码和位反转等问题。
+Data Lab uses restricted bitwise operations to build an understanding of integer representation, two's complement, shifts, and masks.
+
+`bits.c` contains complete implementations for nine bit-manipulation problems, including XOR, byte swapping, sign tests, absolute-value comparison, masks for the most significant bit, and bit reversal.

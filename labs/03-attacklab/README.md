@@ -1,5 +1,7 @@
 # Attack Lab
 
-Attack Lab 用一个个性化的 x86-64 程序展示栈布局、代码注入和 Return-Oriented Programming（ROP）。前几阶段围绕注入指令和控制流重定向，后续阶段通过现有指令片段构造 ROP 链。
+[简体中文](README.zh-CN.md)
 
-`phase1.txt` 至 `phase5.txt` 是五个阶段最终使用的十六进制 Payload；`disassembly.s` 和 `gadgets.s` 记录了反汇编与 ROP gadget 分析，`farm.c` 是 gadget farm 源码，`autograder.py` 用于逐阶段验证答案。
+Attack Lab uses a personalized x86-64 program to demonstrate stack layout, code injection, and Return-Oriented Programming (ROP). The early phases focus on injecting instructions and redirecting control flow; the later phases build ROP chains from existing instruction fragments.
+
+`phase1.txt` through `phase5.txt` contain the final hexadecimal payloads for all five phases. `disassembly.s` and `gadgets.s` record the disassembly and ROP gadget analysis, `farm.c` contains the gadget farm, and `autograder.py` checks the answers phase by phase.

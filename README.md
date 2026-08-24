@@ -1,27 +1,29 @@
 # XJTU ICS 2025 Spring Lab Portfolio
 
-这是我在西安交通大学 2025 年春季 Introduction to Computer Systems（ICS）课程中完成的实验作品集。
+[简体中文](README.zh-CN.md)
 
-## 写在前面
+This is my lab portfolio for the Spring 2025 Introduction to Computer Systems (ICS) course at Xi'an Jiaotong University.
 
-这里整理了 XJTU 2025 春季学期的六个 Lab：Data Lab、Bomb Lab、Attack Lab、Cache Lab、Linker Lab 和 Malloc Lab。既是对实验的一个归档，也是自己缅怀一个优秀的课程。
+## A Few Words
 
-给学弟学妹的话：请不要 `Ctrl+C`、`Ctrl+V`，或者 clone submit。请认真完成自己的实验。
+This repository brings together the six labs from XJTU's Spring 2025 ICS course: Data Lab, Bomb Lab, Attack Lab, Cache Lab, Linker Lab, and Malloc Lab. It is both an archive of my work and a small tribute to an excellent course.
 
-1. 每年实验的内容都会变化，而且每个人的答案也有些许差异。本人码风极差，你复制后也难以更改。
-2. 在 XJTU 能遇见这么优秀的课程是你的幸运。认真完成实验，你的计算机素养会大幅提升。尤其是 Cache Lab 和 Malloc Lab，coding is all you need.
+A note to future students: please do not `Ctrl+C`, `Ctrl+V`, or clone and submit. Take the time to finish the labs yourself.
 
-## 实验索引
+1. The labs change from year to year, and everyone's answers differ a little. My coding style is terrible anyway, so even if you copy it, good luck changing it.
+2. Getting to take a course this good at XJTU is a piece of luck. Do the labs seriously and your understanding of computer systems will improve enormously. This is especially true for Cache Lab and Malloc Lab: coding is all you need.
 
-| 序号 | 实验 | 主题 | 内容 |
+## Lab Index
+
+| No. | Lab | Topic | Contents |
 |---|---|---|---|
-| 1 | [Data Lab](labs/01-datalab/) | 位级整数运算与数据表示 | 核心解答文件 |
-| 2 | [Bomb Lab](labs/02-bomblab/) | x86-64 反汇编、GDB 与递归数据结构 | 答案、反汇编与个人总结 |
-| 3 | [Attack Lab](labs/03-attacklab/) | 栈、代码注入与 ROP | 五阶段 Payload、反汇编与辅助代码 |
-| 4 | [Cache Lab](labs/04-cachelab/) | 多级缓存、替换与回写 | 核心缓存实现 |
-| 5 | [Linker Lab](labs/05-linkerlab/) | ELF、符号解析与重定位 | 个人修改的核心源码 |
-| 6 | [Malloc Lab](labs/06-malloclab/) | 隐式、显式与分离空闲链表 | 最终实现与迭代版本 |
+| 1 | [Data Lab](labs/01-datalab/) | Bit-level integer operations and data representation | Core solution file |
+| 2 | [Bomb Lab](labs/02-bomblab/) | x86-64 disassembly, GDB, and recursive data structures | Answers, disassembly, and personal notes |
+| 3 | [Attack Lab](labs/03-attacklab/) | The stack, code injection, and ROP | Five payloads, disassembly, and helper code |
+| 4 | [Cache Lab](labs/04-cachelab/) | Multilevel caches, replacement, and write-back | Core cache implementation |
+| 5 | [Linker Lab](labs/05-linkerlab/) | ELF, symbol resolution, and relocation | Core source files I worked on |
+| 6 | [Malloc Lab](labs/06-malloclab/) | Implicit, explicit, and segregated free lists | Final implementation and earlier variants |
 
-## 学术诚信
+## Academic Integrity
 
-这些内容用于个人作品展示和课程回顾。正在修读相同或相近课程的同学应独立完成实验，并遵守所在课程的学术诚信要求。
+These materials are here as a personal portfolio and a record of the course. If you are taking the same or a similar course, complete the labs independently and follow your course's academic integrity policy.

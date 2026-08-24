@@ -1,9 +1,11 @@
 # Linker Lab
 
-这个实验实现一个教学用的 x86-64 静态链接器，重点包括：
+[简体中文](README.zh-CN.md)
 
-- 强符号、弱符号和未定义符号的解析；
-- ELF 重定位表处理；
-- 将多个目标文件的符号和代码位置重新映射到合并对象。
+This lab implements an educational x86-64 static linker, focusing on:
 
-`src/relocation.cc` 完成重定位计算与写入，`src/resolve.cc` 处理符号冲突和未定义符号，`src/util.cc` 负责 ELF 对象的解析与合并辅助逻辑。
+- resolving strong, weak, and undefined symbols;
+- processing ELF relocation tables;
+- remapping symbols and code locations from multiple object files into a merged object.
+
+`src/relocation.cc` performs relocation calculations and writes the results, `src/resolve.cc` handles symbol conflicts and undefined symbols, and `src/util.cc` provides helpers for parsing and merging ELF objects.

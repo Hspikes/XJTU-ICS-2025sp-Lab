@@ -1,46 +1,48 @@
-# 总结
+# Notes
 
-兄弟无敌的，终于过了 secret phase
-easy 啊，拿捏了。称还有点印象，写一写总结吧。
+[简体中文](notes.zh-CN.md)
+
+Finally beat the secret phase. Absolutely cracked it.
+I still remember enough of the lab, so I might as well write a few things down.
 
 # Secret Phase
 
-毫无疑问最难的一个，通过我惊人的洞察力，看出来了这是一个二叉树。在第一次做csapp的lab的时候我做phase6链表就没做明白，被混乱的字节对齐和gdb诡异的逻辑搞晕了，最后通过一些直觉和试错弄了出来。这次做ics的lab时也没把phase6搞明白。但是做完secret phase phase6肯定就不是问题了，本质是secret phase 是phase6的升级版，我还有其他事要做，确实忙，没办法。
+Without question, this was the hardest phase. Thanks to my incredible powers of observation, I figured out that it was a binary tree. The first time I did the CS:APP labs, I never really understood the linked list in Phase 6. The messy byte alignment and GDB's strange logic completely threw me off, and in the end I got through it with intuition and trial and error. This time, doing the ICS version, I still did not truly understand Phase 6. After finishing the secret phase, though, Phase 6 should no longer be a problem: the secret phase is essentially an upgraded Phase 6. I have other things to do and really am busy, so that is where I left it.
 
-是什么让我终于明白secret phase 了呢？准确来说是搞明白了链表，是一条gdb 指令。gdb 的x 和p两个指令非常让人困惑，x 是将后面的代码解释为一个地址，输出地址处的值，并通过\来控制格式。而p 是直接输出值，通过括号来控制格式，我之前始终没能搞明白我该怎么让x 输出地址，导致在内存中的指针我很难查验。
+What finally made the secret phase click—more precisely, what made the linked list click—was a single GDB command. GDB's `x` and `p` commands can be very confusing. `x` treats what follows as an address and displays the value stored there, with the format controlled after `/`. `p` evaluates and prints an expression, with casts controlling how the result is displayed. I had never figured out how to make `x` show me the address I wanted, which made it hard to inspect pointers stored in memory.
 
-后来我发现用 p 也可以查内存，只用在内存表达式前面加* 比如 p (void*) *0x555555559140 就会以地址形式输出这个地址处的值。
+Later I found that `p` can inspect memory too: just dereference the address in the expression. For example, `p (void *) *0x555555559140` prints the value stored at that address as an address.
 
-这个phase 还有个难点就是递归函数，递归调用我用了前面一个phase4的技巧，还原成C，一般就能看清楚结构了。
+Another hard part was the recursive function. I reused the trick from Phase 4: translate the recursion back into C. Once that is done, the structure usually becomes clear.
 
-然后就是最后一个难点，很奇怪，就是这个函数是在二叉树里查找值，并且必须要找到最下层最左边的值才能返回想要的$rax，但是进过漫长的地址分析，找到目标值后 x检出值为-23，直接炸肛了，很怪。实际上在内存里面是 0x3e9 不知道为什么 x出来会是-23。后来我发现一条新指令可以批量的检索内存x/200x 0x555555559050 第二个x前的数字是指明检索多少内存，其他和一般一样。通过这个指令我终于检索出来那一片是什么东西了。
+Then came the last weird problem. The function searches a binary tree, and it has to find the bottom-left value before returning the desired value in `$rax`. After a very long session tracing addresses, I found the target—but `x` showed it as `-23`, and everything blew up in my face. The value in memory was actually `0x3e9`, so I had no idea why I was seeing `-23`. Later I discovered a command that examines a whole block of memory at once: `x/200x 0x555555559050`. The number after `/` tells GDB how many units to display, while the final `x` selects hexadecimal format. That finally let me see what the entire region contained.
 
-其实我在还没有发现0x3e9的时候就发现了-23 0xffe9，加上输入又限制为 0x3e8+1，当时我就觉得答案应该是 0x3e8+1，结果我一直填答案填的 0x3e8，人晕了，结果没有误打误撞把答案撞出来真是太可惜了。
+The funny part is that, before finding `0x3e9`, I had already seen `-23` and `0xffe9`. The input limit was also `0x3e8 + 1`, so at the time I already suspected the answer should be `0x3e8 + 1`. Yet I kept entering `0x3e8`. Completely dazed. It is honestly a shame I never stumbled into the right answer by accident.
 
-对了这个还有一个很恶心的是输入用了 C里面的 strtol 函数，纯恶心人。
+Oh, and one especially annoying detail: the input was parsed with C's `strtol`. Purely there to mess with you.
 
-其他的 phase 我其实都点记不清了，随便写写吧。
+I barely remember the other phases now, but here are a few notes anyway.
 
 # Phase 1
 
-两条指令都可以 p (char*) *address_num ; x/s address_num;
+Either command works: `p (char *) *address_num` or `x/s address_num`.
 
 # Phase 2
 
-没印象的路边。
+Nothing memorable. Just some random phase by the roadside.
 
 # Phase 3
 
-显然 switch case 试一试就可以了
+Obviously a `switch` statement. Try the cases and that is it.
 
 # Phase 4
 
-关键是看出来一个前面一大段都是在取中位数，其中有一个用位移法通过舍入向0取整比较难看。看出来了这个中位数，一下子就明朗了，显然是在二分。
+The key is noticing that the long block at the beginning is calculating a midpoint. One part uses shifts to round toward zero, which makes it rather hard to read. Once you recognize the midpoint, everything becomes obvious: it is a binary search.
 
 # Phase 5
 
-和CSAPP里的那个一模一样，答案都一样，我记得当时我做出CSAPP里面那个的时候巨激动，这次简单看了看就懂了。
+Exactly the same as the one in CS:APP—even the answer was the same. I remember being incredibly excited when I solved the CS:APP version. This time I took one look and understood it.
 
 # Phase 6
 
-有点复杂，做了几次变换，后面又是一个链表。其实我当时没看懂链表，现在肯定能看懂了，毕竟有了 Secret Phase 的积累。我就不再去看了，原因和前文说的一样：忙。
+A little complicated: several transformations, followed by another linked list. I did not actually understand the list at the time, but I definitely could now after the secret phase. I am not going back to inspect it again, though, for the reason already given above: busy.

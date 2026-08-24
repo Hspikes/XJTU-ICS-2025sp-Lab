@@ -1,5 +1,7 @@
 # Cache Lab
 
-本实验实现多级缓存模拟，包括独立的 L1 指令/数据缓存、统一的 L2/L3 缓存、替换策略、脏块回写和反向失效。
+[简体中文](README.zh-CN.md)
 
-`cache-impl.c` 实现了 L1D、L1I、L2 和 L3 缓存的访问、替换、回写与反向失效逻辑。
+This lab implements a multilevel cache simulation with separate L1 instruction and data caches, unified L2 and L3 caches, replacement policies, dirty-block write-back, and back invalidation.
+
+`cache-impl.c` implements access, replacement, write-back, and back-invalidation logic for the L1D, L1I, L2, and L3 caches.

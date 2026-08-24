@@ -1,8 +1,12 @@
 # Bomb Lab
 
-这个实验通过阅读 x86-64 反汇编并使用 GDB，逐步分析条件分支、递归、链表和二叉树结构。
+[简体中文](README.zh-CN.md)
 
-实验中最有价值的收获是建立了两种调试习惯：
+This lab works through conditional branches, recursion, linked lists, and binary trees by reading x86-64 disassembly and debugging with GDB.
 
-- 区分 GDB 的 `x`（按地址检查内存）和 `p`（求值并打印表达式），并通过显式解引用检查内存中的指针。
-- 面对递归汇编时先还原为接近 C 的控制流，再追踪参数、返回值和数据结构
+The two most useful habits I took away from it were:
+
+- Know the difference between GDB's `x` command, which examines memory at an address, and `p`, which evaluates and prints an expression; use explicit dereferencing when checking a pointer stored in memory.
+- When recursive assembly gets hard to follow, first reconstruct it as C-like control flow, then trace the arguments, return values, and data structures.
+
+I also wrote up some more personal [notes on solving the lab](notes.md).
