@@ -1,0 +1,17 @@
+# Local build products
+*.o
+*.so
+*.out
+build/
+
+# Submission and personalized lab artifacts
+*.zip
+*.tar
+*.tar.gz
+ID
+cookie.txt
+
+# Editor and runtime noise
+.DS_Store
+.vscode/
+*.log
